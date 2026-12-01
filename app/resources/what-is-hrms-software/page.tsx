@@ -86,7 +86,10 @@ export default function WhatIsHrmsSoftwareArticle() {
       <UL>
         <li>Employee records — profiles, documents, departments and org structure</li>
         <li>Attendance — tracking when and how employees are working</li>
-        <li>Leave management — policies, requests and approvals</li>
+        <li>
+          <Link href="/leave-management" className="font-medium text-brand-600 hover:underline">Leave management</Link>{" "}
+          — policies, requests and approvals
+        </li>
         <li>Payroll — salary processing and statutory deductions</li>
         <li>Often performance management and recruitment as well</li>
       </UL>

@@ -24,6 +24,7 @@ const content: FeaturePageContent = {
     "Spreadsheets work until balances go stale, approvals get buried in email, and nobody's quite sure how many casual leaves are left. Manitham HRMS keeps policies, requests, approvals and balances in one place that employees and managers can see in real time.",
     "Leave types and policies are configurable, so whether your company uses casual, sick and earned leave, or a different structure entirely, the system can be set up to match.",
     "Each role has a clear job. Employees apply and track their own requests. Managers approve or reject requests from their team. HR defines the policies, holiday calendars and reports, and payroll teams rely on approved leave being already reflected in attendance and payroll.",
+    "HRMS leave management means running leave as a module of your HR management system rather than as a separate tool. Leave policies, requests, approvals and balances share the employee record with attendance and payroll, so approved leave reaches both without re-entry. In Manitham HRMS, HR configures leave types, accrual and carry-forward rules, and approval workflows, and employees and managers work from the same system.",
   ],
   overviewBullets: [
     "Configurable leave types and accrual policies",
@@ -203,6 +204,13 @@ const content: FeaturePageContent = {
           , which routes the request to the right manager. Managers see pending approvals in one place and are reminded of requests that are waiting. A rejected request is recorded in the same way as an approved one, so the employee always knows where it stands and the balance stays correct.
         </>,
         "Employees and managers do this through the same system HR uses to maintain employee records, so HR has visibility of every request and there is no separate leave file to keep in sync. Approval chains differ between companies; if you need more than one approver for certain leave types, tell us in the demo and we will show how your reporting structure is mapped.",
+        <>
+          For the employee&apos;s side of the process, see our guide on{" "}
+          <Link href="/resources/hrms-leave-application" className="font-medium text-brand-600 hover:underline">
+            how an employee applies for leave in an HRMS
+          </Link>
+          .
+        </>,
       ],
       aside: <LeaveWorkflow />,
     },
@@ -291,6 +299,13 @@ const content: FeaturePageContent = {
           </Link>{" "}
           serves attendance, leave and payroll, so there is one set of data to maintain and fewer month-end corrections.
         </>,
+        <>
+          If the term is new to your team, our overview of{" "}
+          <Link href="/resources/what-is-hrms-software" className="font-medium text-brand-600 hover:underline">
+            what an HRMS includes
+          </Link>{" "}
+          shows where leave sits alongside the other modules.
+        </>,
       ],
       bullets: [
         "Approved leave shows in attendance records",
@@ -372,6 +387,9 @@ const content: FeaturePageContent = {
     { question: "Can leave be managed for multiple branches or locations?", answer: "Yes, employees across locations are managed in one system, and holiday calendars can be set per location where teams observe different holidays. HR can review leave by team or department from the same records." },
     { question: "How can a business replace manual leave tracking in Excel?", answer: "Start by writing down your leave policy, then configure leave types, accrual rules, approvers and holiday calendars in the system. Load each employee's current balance as the opening balance, and have employees apply online from that date so the spreadsheet is no longer the record." },
     { question: "What is the difference between leave management software and an HRMS leave module?", answer: "Standalone leave software tracks leave only. An HRMS leave module shares the employee record with attendance and payroll, so approved leave carries through without re-entry." },
+    { question: "What is HRMS leave management?", answer: "HRMS leave management is the process of managing employee leave policies, leave requests, approvals, balances and leave records through an HR management system. It connects leave management with employee information and, where supported, attendance and payroll workflows." },
+    { question: "What are the benefits of leave management in an HRMS?", answer: "Leave management in an HRMS helps HR teams manage leave policies, track employee leave balances, handle approval workflows and maintain employee leave records in one system. When integrated with attendance and payroll, it can reduce manual data entry and reconciliation." },
+    { question: "What should an HRMS leave management module include?", answer: "An HRMS leave management module should support leave policies, leave types, employee leave requests, approval workflows, leave balance tracking, holiday calendars, leave reports and integration with attendance and payroll, depending on the features available in the software." },
   ],
   relatedLinks: [
     { title: "Attendance Management", description: "How leave and attendance work together day to day.", href: "/attendance-management" },
