@@ -389,6 +389,20 @@ export const articles: ArticleMeta[] = [
       height: 900,
     },
   },
+  {
+    slug: "employee-database-management",
+    title: "Employee Database Management: How to Organise Employee Records Efficiently",
+    excerpt: "Learn how employee database management helps you organise employee records, keep data accurate and simplify HR operations with digital systems.",
+    category: "HRMS",
+    publishedDate: "2026-12-02",
+    readTime: "12 min read",
+    image: {
+      src: "/blog/employee-database-management.webp",
+      alt: "Employee database management system for organising digital employee records",
+      width: 1600,
+      height: 900,
+    },
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
