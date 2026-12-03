@@ -90,10 +90,12 @@ export function articleSchema(input: {
   dateModified?: string;
   inLanguage?: string;
   image?: string;
+  /** Defaults to "Article"; pass "BlogPosting" for blog-style posts. */
+  type?: "Article" | "BlogPosting";
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": input.type ?? "Article",
     headline: input.title,
     description: input.description,
     url: absoluteUrl(input.path),

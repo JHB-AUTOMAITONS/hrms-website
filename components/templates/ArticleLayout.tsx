@@ -19,9 +19,11 @@ interface ArticleLayoutProps {
   faqs?: FaqItem[];
   /** Optional heading for the FAQ block; defaults to "Frequently asked questions". */
   faqTitle?: string;
+  /** Optional schema.org type for the article JSON-LD; defaults to "Article". */
+  schemaType?: "Article" | "BlogPosting";
 }
 
-export function ArticleLayout({ meta, children, relatedLinks, faqs, faqTitle }: ArticleLayoutProps) {
+export function ArticleLayout({ meta, children, relatedLinks, faqs, faqTitle, schemaType }: ArticleLayoutProps) {
   const path = `/resources/${meta.slug}`;
 
   return (
@@ -68,6 +70,7 @@ export function ArticleLayout({ meta, children, relatedLinks, faqs, faqTitle }: 
           datePublished: meta.publishedDate,
           inLanguage: meta.locale,
           image: meta.image?.src,
+          type: schemaType,
         })}
       />
     </>

@@ -403,6 +403,21 @@ export const articles: ArticleMeta[] = [
       height: 900,
     },
   },
+  {
+    slug: "employee-onboarding-sri-lanka",
+    title: "How to Manage Employee Onboarding in Growing Sri Lankan Companies",
+    excerpt: "Learn how businesses in Sri Lanka can manage employee onboarding, organise joining documents and create an effective new employee onboarding process.",
+    category: "HR",
+    publishedDate: "2026-12-03",
+    readTime: "13 min read",
+    locale: "en-LK",
+    image: {
+      src: "/blog/employee-onboarding-sri-lanka.webp",
+      alt: "Employee onboarding process for growing businesses in Sri Lanka",
+      width: 1600,
+      height: 900,
+    },
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
