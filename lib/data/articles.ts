@@ -418,6 +418,21 @@ export const articles: ArticleMeta[] = [
       height: 900,
     },
   },
+  {
+    slug: "best-payroll-software-singapore",
+    title: "Best Payroll Software in Singapore: A Guide for Businesses",
+    excerpt: "Looking for the best payroll software in Singapore? Explore essential features, benefits and factors to consider before choosing payroll software.",
+    category: "Payroll",
+    publishedDate: "2026-12-04",
+    readTime: "14 min read",
+    locale: "en-SG",
+    image: {
+      src: "/blog/best-payroll-software-singapore.webp",
+      alt: "Best payroll software in Singapore for managing employee salary and payroll records",
+      width: 1600,
+      height: 900,
+    },
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
