@@ -433,6 +433,20 @@ export const articles: ArticleMeta[] = [
       height: 900,
     },
   },
+  {
+    slug: "automated-payroll-software",
+    title: "Automated Payroll Software: A Complete Guide to Reducing Manual Payroll Work",
+    excerpt: "Discover how automated payroll software reduces manual payroll work, improves salary processing accuracy and simplifies payroll management for Indian businesses.",
+    category: "Payroll",
+    publishedDate: "2026-12-07",
+    readTime: "13 min read",
+    image: {
+      src: "/blog/automated-payroll-software-india.webp",
+      alt: "Automated payroll software dashboard used by an HR professional to process employee salaries in India",
+      width: 1600,
+      height: 900,
+    },
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
