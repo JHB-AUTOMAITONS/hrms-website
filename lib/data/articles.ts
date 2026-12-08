@@ -447,6 +447,14 @@ export const articles: ArticleMeta[] = [
       height: 900,
     },
   },
+  {
+    slug: "employee-cost-management",
+    title: "Employee Cost Management: A Complete Guide to Tracking Workforce Expenses",
+    excerpt: "Learn how employee cost management helps Indian businesses track salaries, benefits, reimbursements and workforce expenses to improve cost control.",
+    category: "Payroll",
+    publishedDate: "2026-12-08",
+    readTime: "14 min read",
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
