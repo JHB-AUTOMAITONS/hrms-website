@@ -4,20 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { productLinks, industryLinks, companyLinks, resourceLinks, countryLinks, type NavLink } from "@/lib/data/nav";
+import { productLinks, industryLinks, companyLinks, resourceLinks, countryLinks, locationLinks, type NavLink } from "@/lib/data/nav";
 import { ButtonLink } from "@/components/ui/Button";
 import { siteConfig } from "@/lib/site-config";
 
 function DesktopDropdown({ label, links, columns = 2 }: { label: string; links: NavLink[]; columns?: 1 | 2 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function handleClick(event: MouseEvent) {
       if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
     }
     function handleKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      // Return focus to the trigger when Escape closes an open menu, so keyboard users keep their place.
+      if (ref.current?.contains(document.activeElement)) triggerRef.current?.focus();
+      setOpen(false);
     }
     document.addEventListener("mousedown", handleClick);
     document.addEventListener("keydown", handleKey);
@@ -28,8 +32,19 @@ function DesktopDropdown({ label, links, columns = 2 }: { label: string; links: 
   }, []);
 
   return (
-    <div className="relative" ref={ref}>
+    <div
+      className="relative"
+      ref={ref}
+      onBlur={(event) => {
+        // Close when keyboard focus moves to another element outside the dropdown (Tab past the last
+        // link). A null relatedTarget is ignored on purpose: Safari/Firefox don't focus links on mouse
+        // click, and closing then would unmount the link before the click lands.
+        const next = event.relatedTarget as Node | null;
+        if (next && !event.currentTarget.contains(next)) setOpen(false);
+      }}
+    >
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
@@ -69,6 +84,7 @@ export function DesktopNav() {
       <DesktopDropdown label="Product" links={productLinks} columns={2} />
       <DesktopDropdown label="Industries" links={industryLinks} columns={1} />
       <DesktopDropdown label="Countries" links={countryLinks} columns={1} />
+      <DesktopDropdown label="Locations" links={locationLinks} columns={1} />
       <Link href="/pricing" className="py-2 text-sm font-medium text-ink-700 transition-colors hover:text-brand-700">
         Pricing
       </Link>
@@ -128,6 +144,7 @@ export function MobileMenu() {
                 <MobileSection title="Product" links={productLinks} onNavigate={() => setOpen(false)} />
                 <MobileSection title="Industries" links={industryLinks} onNavigate={() => setOpen(false)} />
                 <MobileSection title="Countries" links={countryLinks} onNavigate={() => setOpen(false)} />
+                <MobileSection title="Locations" links={locationLinks} onNavigate={() => setOpen(false)} />
                 <MobileSection title="Resources" links={resourceLinks} onNavigate={() => setOpen(false)} />
                 <MobileSection title="Company" links={companyLinks} onNavigate={() => setOpen(false)} />
               </div>

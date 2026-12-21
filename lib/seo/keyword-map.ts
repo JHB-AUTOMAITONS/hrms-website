@@ -330,6 +330,28 @@ export const keywordMap = {
       "HR software for manufacturing companies: shift-based and biometric attendance, overtime, PF/ESI payroll, contract labour records and multi-plant payroll.",
     h1: "HR software for manufacturing — built for shift-floor realities, not just office HR",
   },
+  hrmsSoftwareSalem: {
+    path: "/hrms-software-salem",
+    primaryKeyword: "HRMS Software in Salem",
+    secondaryKeywords: [
+      "Cloud Based HRMS Software",
+      "Payroll Software in Salem",
+      "Attendance Management Software in Salem",
+      "Employee Management Software Salem",
+      "HR Software in Salem",
+      "Biometric Attendance Software",
+      "GPS Attendance Software",
+      "Leave Management Software Salem",
+      "HRMS Software for Small Businesses",
+      "Payroll Software India",
+      "HRMS Solutions for Manufacturing",
+    ],
+    searchIntent: "transactional",
+    title: "HRMS Software in Salem | Payroll & Attendance Management",
+    description:
+      "Looking for HRMS software in Salem? Manage employee attendance, GPS tracking, payroll, leave, shifts and HR operations with Manitham HRMS. Book a free demo today.",
+    h1: "Best HRMS Software in Salem for Growing Businesses",
+  },
   resources: {
     path: "/resources",
     primaryKeyword: "HRMS guides and resources",

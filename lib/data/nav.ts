@@ -51,6 +51,10 @@ export const countryLinks: NavLink[] = [
   { label: "Sri Lanka", href: "/hr-software-sri-lanka" },
 ];
 
+export const locationLinks: NavLink[] = [
+  { label: "Salem, Tamil Nadu", href: "/hrms-software-salem" },
+];
+
 export const legalLinks: NavLink[] = [
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Mobile App Privacy", href: "/app-privacy" },
