@@ -100,7 +100,7 @@ export default function HrmsSoftwareSalemPage() {
           <SectionHeading
             eyebrow="Salem business challenges"
             title="Managing Employees Across Salem? Simplify Your HR Operations."
-            subtitle="Salem's steel, textile, sago, silver and service businesses share the same everyday HR problems. Here is how Manitham HRMS, a cloud based HRMS software, deals with each."
+            subtitle="Looking for HRMS software in Salem? Steel, textile, sago, silver and service businesses share the same everyday HR problems. Here is how Manitham HRMS, a cloud based HRMS software, deals with each."
             align="center"
           />
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
