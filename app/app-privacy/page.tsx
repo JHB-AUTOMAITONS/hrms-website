@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Mic } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -151,6 +152,171 @@ const UL = ({ children }: { children: ReactNode }) => (
   <ul className="list-disc space-y-2 pl-6">{children}</ul>
 );
 
+const VOICE_STEPS: ReactNode[] = [
+  <>The app records a short, low-quality, mono audio clip at 16 kHz on your device.</>,
+  <>
+    The audio clip is securely transmitted over an encrypted connection to your employer&apos;s HRMS server. After
+    transmission, the local recording is deleted from your device.
+  </>,
+  <>
+    The HRMS server forwards the audio to a speech-to-text service, which converts it into text. HRMS does not
+    persistently store the original audio recording.
+  </>,
+  <>
+    The transcribed text is forwarded to the configured AI language service along with the necessary HRMS context.
+    HRMS does not persistently store the transcript.
+  </>,
+  <>
+    The AI-generated result is displayed as a form or answer for you to review. No leave request, expense claim,
+    approval or other action is submitted or modified until you explicitly confirm by pressing the relevant button.
+  </>,
+];
+
+const extLink = (href: string, label: string) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-600 hover:underline">
+    {label}
+  </a>
+);
+
+const VoiceCard = ({ title, children }: { title: string; children: ReactNode }) => (
+  <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+    <h4 className="text-base font-semibold text-ink-900">{title}</h4>
+    <div className="mt-3 space-y-3 text-sm text-slate-600">{children}</div>
+  </div>
+);
+
+const SmallUL = ({ children }: { children: ReactNode }) => (
+  <ul className="list-disc space-y-2 pl-5">{children}</ul>
+);
+
+const MicrophoneVoiceAssistant = () => (
+  <section
+    id="microphone-voice-assistant"
+    aria-labelledby="microphone-voice-assistant-h"
+    className="scroll-mt-24 mt-8 rounded-3xl border border-brand-200 bg-brand-50/40 p-5 sm:p-6"
+  >
+    <div className="flex items-center gap-3">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
+        <Mic aria-hidden="true" className="h-5 w-5" />
+      </span>
+      <h3 id="microphone-voice-assistant-h" className="text-lg font-semibold text-ink-900">
+        Microphone and Voice Assistant
+      </h3>
+    </div>
+
+    <div className="mt-5 grid gap-4 md:grid-cols-2">
+      <VoiceCard title="When the microphone is used">
+        <SmallUL>
+          <li>Only when you tap the Voice Assistant button, and only if your employer has enabled Voice Assistant.</li>
+          <li>
+            Microphone access remains active until you send or cancel the request, or for a maximum of 30 seconds.
+            After 30 seconds, the recording is automatically sent.
+          </li>
+          <li>The microphone is never used in the background, at app startup, or when the app is closed.</li>
+          <li>The app requests microphone permission the first time you use Voice Assistant.</li>
+          <li>
+            You can deny or revoke microphone permission through your phone settings. Text-based input remains
+            available as an alternative.
+          </li>
+        </SmallUL>
+      </VoiceCard>
+
+      <VoiceCard title="What HRMS keeps">
+        <SmallUL>
+          <li>No persistent audio recordings.</li>
+          <li>No persistent voice transcripts.</li>
+          <li>
+            Only company-level usage statistics, including the number of requests and total audio duration in
+            seconds.
+          </li>
+          <li>
+            These statistics are used for billing and fair-use limits and are not associated with the actual spoken
+            content.
+          </li>
+        </SmallUL>
+      </VoiceCard>
+    </div>
+
+    <h4 className="mt-6 text-base font-semibold text-ink-900">What happens to your recording</h4>
+    <ol className="mt-3 space-y-4">
+      {VOICE_STEPS.map((step, i) => (
+        <li key={i} className="relative flex gap-4">
+          {i < VOICE_STEPS.length - 1 ? (
+            <span aria-hidden="true" className="absolute left-4 top-9 -bottom-4 w-px bg-brand-200" />
+          ) : null}
+          <span
+            aria-hidden="true"
+            className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white"
+          >
+            {i + 1}
+          </span>
+          <div className="min-w-0 pt-0.5 text-sm text-slate-600">
+            <span className="sr-only">Step {i + 1}: </span>
+            {step}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <h4 className="mt-8 text-base font-semibold text-ink-900">Who receives your voice or words</h4>
+    <div className="mt-3 grid gap-4 md:grid-cols-2">
+      <VoiceCard title="Speech-to-text service">
+        <SmallUL>
+          <li>Sarvam AI by default, or another provider configured by your employer, such as OpenAI Whisper.</li>
+          <li>Receives the audio recording for speech-to-text conversion.</li>
+        </SmallUL>
+      </VoiceCard>
+      <VoiceCard title="AI language service">
+        <SmallUL>
+          <li>The AI provider configured by your employer.</li>
+          <li>Receives the transcribed text and the minimum necessary HRMS context to process your request.</li>
+        </SmallUL>
+        <p className="font-semibold text-ink-900">This context may include:</p>
+        <SmallUL>
+          <li>Leave type names and expense categories.</li>
+          <li>Requests waiting for your approval.</li>
+          <li>
+            Names and departments of colleagues matching the spoken request, only when you have permission to search
+            colleague information.
+          </li>
+        </SmallUL>
+      </VoiceCard>
+    </div>
+    <div className="mt-4 rounded-2xl border border-slate-200 bg-white/70 p-5 text-sm text-slate-600">
+      <h5 className="font-semibold text-ink-900">Third-party processing</h5>
+      <SmallUL>
+        <li>These providers process information to deliver the Voice Assistant service.</li>
+        <li>Data retention is governed by the respective provider&apos;s terms and your employer&apos;s configuration.</li>
+        <li>
+          Provider policies: Sarvam AI ({extLink("https://www.sarvam.ai/privacy-policy", "privacy policy")},{" "}
+          {extLink("https://www.sarvam.ai/terms-of-service", "terms of service")}); OpenAI (
+          {extLink("https://openai.com/policies/privacy-policy", "privacy policy")},{" "}
+          {extLink("https://openai.com/policies/terms-of-use", "terms of use")}). If your employer configures a
+          different provider, that provider&apos;s own privacy policy and terms apply.
+        </li>
+        <li>
+          Your voice recordings are <strong>never sold</strong>, never used for advertising, and never used for voice
+          identification.
+        </li>
+      </SmallUL>
+    </div>
+
+    <h4 className="mt-8 text-base font-semibold text-ink-900">Your choices</h4>
+    <div className="mt-3 rounded-2xl border border-slate-200 bg-white/70 p-5 text-sm text-slate-600">
+      <SmallUL>
+        <li>You can deny microphone permission when it is first requested.</li>
+        <li>You can revoke microphone access at any time through your phone settings.</li>
+        <li>All other HRMS features continue to work without microphone access.</li>
+        <li>You can use text input instead of Voice Assistant.</li>
+        <li>
+          For privacy questions, contact your employer&apos;s HR or privacy contact using the configured contact
+          details.
+        </li>
+      </SmallUL>
+    </div>
+  </section>
+);
+
 const sections: Section[] = [
   {
     id: "who-we-are",
@@ -240,6 +406,7 @@ const sections: Section[] = [
           is used only on a kiosk phone your employer sets up; it is not used on your personal phone for ordinary
           check-in.
         </p>
+        <MicrophoneVoiceAssistant />
       </>
     ),
   },
@@ -550,6 +717,14 @@ export default function AppPrivacyPage() {
                       <span className="w-5 shrink-0 text-slate-400">{i + 1}.</span>
                       <span>{s.title}</span>
                     </a>
+                    {s.id === "data-we-collect" ? (
+                      <a
+                        href="#microphone-voice-assistant"
+                        className="ml-9 mt-1 block rounded-lg px-2 py-1 text-slate-600 hover:bg-white/70 hover:text-brand-600"
+                      >
+                        Microphone and Voice Assistant
+                      </a>
+                    ) : null}
                   </li>
                 ))}
               </ol>
