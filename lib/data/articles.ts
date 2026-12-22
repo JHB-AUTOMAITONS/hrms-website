@@ -455,6 +455,14 @@ export const articles: ArticleMeta[] = [
     publishedDate: "2026-12-08",
     readTime: "14 min read",
   },
+  {
+    slug: "gratuity-calculation",
+    title: "Gratuity Calculation: Formula, Eligibility and Examples for Indian Employers",
+    excerpt: "Gratuity calculation explained: the (basic + DA) × 15/26 × years formula, eligibility, the ₹20 lakh cap, tax rules, worked examples and an HR checklist.",
+    category: "Payroll",
+    publishedDate: "2026-12-22",
+    readTime: "10 min read",
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
