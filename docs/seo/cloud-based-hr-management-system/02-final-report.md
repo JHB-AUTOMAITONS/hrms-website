@@ -1,5 +1,7 @@
 # Final report: cloud based HR management system upgrade (2026-12-23)
-Status: committed to branch `claude/lucid-brown-a166ib`. **Not deployed.** Audit, gap analysis, keyword map and linking map: `01-baseline-and-plan.md`.
+Status: **deployed** 2026-12-23 (commit `09eee03` on `main`). Audit, gap analysis, keyword map and linking map: `01-baseline-and-plan.md`.
+
+Live checks after deploy: HTTP 200 with no redirects; title, description, canonical and robots unchanged; one H1; no earlier headings or article links lost; 48 internal links return 200; sitemap `lastmod` 2026-12-23; FAQPage has 14 questions. PageSpeed returned a cached result, so post-change Core Web Vitals are still unmeasured.
 
 ## Before and after (rendered HTML)
 | | Before | After |
@@ -45,7 +47,7 @@ Title and description unchanged. Article schema gains `dateModified`; sitemap `l
 - [x] Country legal compliance separated from general HRMS features
 
 ## Outstanding issues
-1. No Search Console baseline (`invalid_grant`). Reconnect and export 3 months by page, query and country **before deploying**.
+1. No Search Console baseline (`invalid_grant`). Reconnect and export 3 months by page, query and country (data up to 2026-12-22 is the pre-change baseline).
 2. Forbes page refused the fetch (403) and was not analysed.
 3. No real product screenshots or analytics dashboard capture exist in the repo, so none were added. The hero image is an illustration.
 4. Product claims come from this website's pages; the application itself is not in this repo and was not tested.
