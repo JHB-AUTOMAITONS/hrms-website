@@ -36,7 +36,7 @@ export function ArticleLayout({ meta, children, relatedLinks, faqs, faqTitle, sc
             <Badge>{meta.category}</Badge>
             <h1 className="font-display mt-3 text-balance text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">{meta.title}</h1>
             <p className="mt-3 text-sm text-slate-500">
-              {new Date(meta.publishedDate).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })} · {meta.readTime}
+              {new Date(meta.publishedDate).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })} {meta.updatedDate && ` · Updated ${new Date(meta.updatedDate).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}`} · {meta.readTime}
             </p>
 
             {meta.image && (
@@ -68,6 +68,7 @@ export function ArticleLayout({ meta, children, relatedLinks, faqs, faqTitle, sc
           description: meta.excerpt,
           path,
           datePublished: meta.publishedDate,
+          dateModified: meta.updatedDate,
           inLanguage: meta.locale,
           image: meta.image?.src,
           type: schemaType,

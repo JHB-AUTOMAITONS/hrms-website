@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const articlePages = articles.map((article) => ({
     url: `${siteConfig.url}/resources/${article.slug}`,
-    lastModified: article.publishedDate,
+    lastModified: article.updatedDate ?? article.publishedDate,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

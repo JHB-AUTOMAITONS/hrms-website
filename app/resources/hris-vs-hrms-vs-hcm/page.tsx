@@ -112,7 +112,11 @@ export default function HrisVsHrmsVsHcmArticle() {
         <Link href="/hrms-software" className="font-medium text-brand-600 hover:underline">
           HRMS software
         </Link>{" "}
-        overview for what that looks like module by module.
+        overview for what that looks like module by module, or read{" "}
+        <Link href="/resources/cloud-based-hr-management-system" className="font-medium text-brand-600 hover:underline">
+          how cloud HRMS works
+        </Link>
+        .
       </P>
 
       <UL>

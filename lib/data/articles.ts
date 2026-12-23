@@ -4,6 +4,8 @@ export interface ArticleMeta {
   excerpt: string;
   category: string;
   publishedDate: string;
+  /** Set when an article is substantially revised. */
+  updatedDate?: string;
   readTime: string;
   /** BCP 47 language tag for articles aimed at a specific market (e.g. "en-ZA"). Defaults to the site locale. */
   locale?: string;
@@ -353,7 +355,8 @@ export const articles: ArticleMeta[] = [
     excerpt: "Cloud based HR management system explained: features, benefits, security, costs and how to choose and implement one for your business in India.",
     category: "HRMS",
     publishedDate: "2026-11-18",
-    readTime: "12 min read",
+    updatedDate: "2026-12-23",
+    readTime: "18 min read",
     image: {
       src: "/blog/cloud-based-hr-management-system-dashboard.webp",
       alt: "Cloud based HR management system connecting employee, attendance, leave and payroll modules in one platform",

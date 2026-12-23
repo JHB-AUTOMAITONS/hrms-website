@@ -704,7 +704,8 @@ export default function HrAnalyticsSoftwareArticle() {
         reports reflect what actually happened. If you are comparing categories, read{" "}
         <A href="/resources/what-is-hrms-software">what HRMS software is</A> and{" "}
         <A href="/resources/hris-vs-hrms-vs-hcm">how HRIS, HRMS and HCM differ</A>, since deeper workforce
-        analytics is usually a feature of the larger HCM end.
+        analytics is usually a feature of the larger HCM end. For the platform that holds this data, see our guide to a{" "}
+        <A href="/resources/cloud-based-hr-management-system">cloud based HR management system</A>.
       </P>
       <P>
         Manitham HRMS connects <A href="/employee-management">employee records</A>,{" "}

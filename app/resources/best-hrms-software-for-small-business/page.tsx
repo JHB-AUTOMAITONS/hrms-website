@@ -147,6 +147,14 @@ export default function BestHrmsSoftwareForSmallBusinessArticle() {
         <li>What does it cost to add payroll or another module once we&apos;re ready, not right now?</li>
       </UL>
 
+      <P>
+        New to hosted systems? Start with our{" "}
+        <Link href="/resources/cloud-based-hr-management-system" className="font-medium text-brand-600 hover:underline">
+          guide to cloud HR management systems
+        </Link>
+        .
+      </P>
+
       <H2>How Manitham HRMS fits a small business checklist</H2>
       <P>
         Manitham HRMS is built to start small — employee management, attendance and leave first, with{" "}
