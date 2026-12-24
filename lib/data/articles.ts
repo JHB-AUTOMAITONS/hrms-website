@@ -466,6 +466,14 @@ export const articles: ArticleMeta[] = [
     publishedDate: "2026-12-22",
     readTime: "10 min read",
   },
+  {
+    slug: "pf-calculation",
+    title: "PF Calculation: Employee and Employer Contribution Formula for 2026",
+    excerpt: "PF calculation explained: 12% employee and employer shares, the EPS/EPF split, the ₹25,000 wage ceiling, worked examples and a payroll checklist.",
+    category: "Payroll",
+    publishedDate: "2026-12-24",
+    readTime: "9 min read",
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
