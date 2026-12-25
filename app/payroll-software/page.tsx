@@ -55,6 +55,7 @@ const content: FeaturePageContent = {
     { title: "HR Compliance", description: "How statutory compliance tracking works alongside payroll.", href: "/hr-compliance" },
     { title: "Attendance Management", description: "See how attendance data flows into every payroll run.", href: "/attendance-management" },
     { title: "Employee Self Service", description: "Where employees access their own payslips and tax documents.", href: "/employee-self-service" },
+    { title: "Best Payroll Software in India", description: "How to compare payroll software: compliance, pricing and a demo checklist.", href: "/resources/best-payroll-software-india" },
     { title: "HRA Exemption, Explained", description: "The exemption formula, a worked example, and what HR needs from employees.", href: "/resources/hra-exemption-guide" },
     { title: "EPF Scheme 2026", description: "What HR and payroll teams need to track as EPFO rules evolve.", href: "/resources/epf-scheme-2026-hr-guide" },
     { title: "Payroll Software South Africa", description: "PAYE, UIF, SDL and SARS returns explained for South African employers.", href: "/resources/payroll-software-south-africa" },

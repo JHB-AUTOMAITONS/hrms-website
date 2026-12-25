@@ -474,6 +474,20 @@ export const articles: ArticleMeta[] = [
     publishedDate: "2026-12-24",
     readTime: "9 min read",
   },
+  {
+    slug: "best-payroll-software-india",
+    title: "Best Payroll Software in India (2026): How to Choose, Compare and Buy",
+    excerpt: "Best payroll software in India compared by PF, ESI, PT and TDS compliance, attendance integration, pricing models and a vendor demo checklist.",
+    category: "Payroll",
+    publishedDate: "2026-12-25",
+    readTime: "11 min read",
+    image: {
+      src: "/blog/best-payroll-software-india.webp",
+      alt: "Best payroll software in India: payroll dashboard, payslip and statutory compliance checklist",
+      width: 1600,
+      height: 900,
+    },
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
