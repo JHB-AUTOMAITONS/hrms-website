@@ -488,6 +488,20 @@ export const articles: ArticleMeta[] = [
       height: 900,
     },
   },
+  {
+    slug: "leave-management-software-for-manufacturing",
+    title: "Best Leave Management Software for Manufacturing and Shift-Based Teams in India (2026)",
+    excerpt: "Leave management software for manufacturing and shift-based teams: shift-aware leave rules, compliance, pricing and a demo checklist for Indian factories.",
+    category: "Leave",
+    publishedDate: "2026-12-26",
+    readTime: "11 min read",
+    image: {
+      src: "/blog/leave-management-software-for-manufacturing.webp",
+      alt: "Leave management software for manufacturing: shift calendar, approved leave and factory team",
+      width: 1600,
+      height: 900,
+    },
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
