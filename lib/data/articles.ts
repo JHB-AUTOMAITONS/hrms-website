@@ -502,6 +502,20 @@ export const articles: ArticleMeta[] = [
       height: 900,
     },
   },
+  {
+    slug: "best-biometric-attendance-software-india",
+    title: "Best Biometric Attendance Software in India: Features, Cost and How to Choose",
+    excerpt: "Best biometric attendance software in India compared by device support, shift and payroll integration, cost components, data privacy and a demo checklist.",
+    category: "Attendance",
+    publishedDate: "2026-12-30",
+    readTime: "11 min read",
+    image: {
+      src: "/blog/best-biometric-attendance-software-india.webp",
+      alt: "Best biometric attendance software in India: fingerprint attendance device and employee attendance dashboard",
+      width: 1600,
+      height: 900,
+    },
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
