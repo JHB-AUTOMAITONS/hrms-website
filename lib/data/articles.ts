@@ -516,6 +516,20 @@ export const articles: ArticleMeta[] = [
       height: 900,
     },
   },
+  {
+    slug: "attendance-and-leave-management-software-india",
+    title: "Attendance and Leave Management Software in India: Features, Integration and How to Choose",
+    excerpt: "Attendance and leave management software in India: how integration works, features to compare, cost factors and a demo checklist to choose a system.",
+    category: "Attendance",
+    publishedDate: "2026-12-31",
+    readTime: "10 min read",
+    image: {
+      src: "/blog/attendance-and-leave-management-software-india.webp",
+      alt: "Attendance and leave management software in India: attendance clock and leave calendar synced into payroll",
+      width: 1600,
+      height: 900,
+    },
+  },
 ];
 
 export function getArticleBySlug(slug: string): ArticleMeta | undefined {
